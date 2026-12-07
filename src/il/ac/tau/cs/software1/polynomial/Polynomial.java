@@ -58,8 +58,19 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public void setCoefficient(int n, double c) {
-		// TODO (Question 2): implement
+    	if (n >= coefficients.length) {
+			if (c == 0.0) {
+        		return;
+    		}
+        	double[] newCoefficients = new double[n + 1];
+        	for (int j = 0; j < coefficients.length; j++) {
+            	newCoefficients[j] = coefficients[j];
+        	}
+        	coefficients = newCoefficients;
+    	}
+    	coefficients[n] = c;
 	}
+	
 
 	/*
 	 * Adds the given polynomial to this polynomial, and returns the sum as a new polynomial.
