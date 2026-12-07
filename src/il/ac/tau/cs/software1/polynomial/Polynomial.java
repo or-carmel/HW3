@@ -31,7 +31,7 @@ public class Polynomial {
 	 */
 	public int getDegree() {
 		for (int i = coefficients.length - 1; i >= 0; i--) {
-        	if (coefficients[i] != 0) {
+        	if (coefficients[i] != 0.0) {
             	return i;
         	}
     	}
@@ -63,15 +63,14 @@ public class Polynomial {
         		return;
     		}
         	double[] newCoefficients = new double[n + 1];
-        	for (int j = 0; j < coefficients.length; j++) {
-            	newCoefficients[j] = coefficients[j];
+        	for (int i = 0; i < coefficients.length; i++) {
+            	newCoefficients[i] = coefficients[i];
         	}
         	coefficients = newCoefficients;
     	}
     	coefficients[n] = c;
 	}
 	
-
 	/*
 	 * Adds the given polynomial to this polynomial, and returns the sum as a new polynomial.
 	 *
@@ -96,8 +95,7 @@ public class Polynomial {
     	if (a == 0.0) {
         	return new Polynomial();
     	}
-
-    	double[] result = new double[coefficients.length];
+		double[] result = new double[coefficients.length];
 		for (int i = 0; i < coefficients.length; i++) {
         	result[i] = a * coefficients[i];
     	}
@@ -139,7 +137,7 @@ public class Polynomial {
 	 * is 0, and the value of the second derivative at x is not 0.
 	 */
 	public boolean isExtrema(double x) {
-		// TODO (Question 6): implement
-		return false;
+    	Polynomial firstDerivative = getFirstDerivation();
+    	return firstDerivative.computePolynomial(x) == 0.0 && firstDerivative.getFirstDerivation().computePolynomial(x) != 0.0;
 	}
 }
