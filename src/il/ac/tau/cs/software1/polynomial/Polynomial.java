@@ -31,11 +31,11 @@ public class Polynomial {
 	 */
 	public int getDegree() {
 		for (int i = coefficients.length - 1; i >= 0; i--) {
-        	if (coefficients[i] != 0.0) {
-            	return i;
-        	}
-    	}
-    	return 0;
+			if (coefficients[i] != 0.0) {
+				return i;
+			}
+		}
+		return 0;
 	}
 
 	/*
@@ -46,9 +46,9 @@ public class Polynomial {
 	 */
 	public double getCoefficient(int n) {
 		if (n >= coefficients.length) {
-        	return 0.0;
-    	}
-    	return coefficients[n];
+			return 0.0;
+		}
+		return coefficients[n];
 	}
 
 	/*
@@ -58,19 +58,19 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public void setCoefficient(int n, double c) {
-    	if (n >= coefficients.length) {
+		if (n >= coefficients.length) {
 			if (c == 0.0) {
-        		return;
-    		}
-        	double[] newCoefficients = new double[n + 1];
-        	for (int i = 0; i < coefficients.length; i++) {
-            	newCoefficients[i] = coefficients[i];
-        	}
-        	coefficients = newCoefficients;
-    	}
-    	coefficients[n] = c;
+				return;
+			}
+			double[] newCoefficients = new double[n + 1];
+			for (int i = 0; i < coefficients.length; i++) {
+				newCoefficients[i] = coefficients[i];
+			}
+			coefficients = newCoefficients;
+		}
+		coefficients[n] = c;
 	}
-	
+
 	/*
 	 * Adds the given polynomial to this polynomial, and returns the sum as a new polynomial.
 	 *
@@ -78,12 +78,12 @@ public class Polynomial {
 	 */
 	public Polynomial adds(Polynomial polynomial) {
 		int max = Math.max(this.coefficients.length, polynomial.coefficients.length);
-    	double[] result = new double[max];
-		
+		double[] result = new double[max];
+
 		for (int i = 0; i < max; i++) {
-        	result[i] = this.getCoefficient(i) + polynomial.getCoefficient(i);
-    	}
-    	return new Polynomial(result);
+			result[i] = this.getCoefficient(i) + polynomial.getCoefficient(i);
+		}
+		return new Polynomial(result);
 	}
 
 	/*
@@ -92,25 +92,25 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial multiply(double a) {
-    	if (a == 0.0) {
-        	return new Polynomial();
-    	}
+		if (a == 0.0) {
+			return new Polynomial();
+		}
 		double[] result = new double[coefficients.length];
 		for (int i = 0; i < coefficients.length; i++) {
-        	result[i] = a * coefficients[i];
-    	}
-    	return new Polynomial(result);
+			result[i] = a * coefficients[i];
+		}
+		return new Polynomial(result);
 	}
 
 	/*
 	 * Returns the value of this polynomial for the given x.
 	 */
 	public double computePolynomial(double x) {
-    	double result = 0.0;
-    	for (int i = coefficients.length - 1; i >= 0; i--) {
-        	result = result * x + coefficients[i];
-    	}
-    	return result;
+		double result = 0.0;
+		for (int i = coefficients.length - 1; i >= 0; i--) {
+			result = result * x + coefficients[i];
+		}
+		return result;
 	}
 
 	/*
@@ -121,14 +121,14 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-    	if (coefficients.length <= 1) {
-        	return new Polynomial();
-    	}
-    	double[] result = new double[coefficients.length - 1];
-    	for (int i = 1; i < coefficients.length; i++) {
-        	result[i - 1] = coefficients[i] * i;
-    	}
-    	return new Polynomial(result);
+		if (coefficients.length <= 1) {
+			return new Polynomial();
+		}
+		double[] result = new double[coefficients.length - 1];
+		for (int i = 1; i < coefficients.length; i++) {
+			result[i - 1] = coefficients[i] * i;
+		}
+		return new Polynomial(result);
 	}
 
 	/*
@@ -137,7 +137,7 @@ public class Polynomial {
 	 * is 0, and the value of the second derivative at x is not 0.
 	 */
 	public boolean isExtrema(double x) {
-    	Polynomial firstDerivative = getFirstDerivation();
-    	return firstDerivative.computePolynomial(x) == 0.0 && firstDerivative.getFirstDerivation().computePolynomial(x) != 0.0;
+		Polynomial firstDerivative = getFirstDerivation();
+		return firstDerivative.computePolynomial(x) == 0.0 && firstDerivative.getFirstDerivation().computePolynomial(x) != 0.0;
 	}
 }
